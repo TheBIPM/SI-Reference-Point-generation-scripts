@@ -15,7 +15,7 @@ data:
   quantity-fr: longueur
   Unit: metre
 - identifier: MASS
-  quantity-en: mass
+  quantity-en: masse
   quantity-fr: masse
   Unit: kilogram
 - identifier: ELCU
@@ -76,10 +76,16 @@ data:
   quantity-en: plane angle
   quantity-fr: angle plan
   Unit: radian
+  Base_quantity:
+    - [LENG,"1"]
+    - [LENG,"-1"]
 - identifier: ANGS
   quantity-en: solid angle
   quantity-fr: angle solide
   Unit: steradian
+  Base_quantity:
+    - [LENG,"2"]
+    - [LENG,"-2"]
 # frequency already defined
 - identifier: FORC
   quantity-en: force
