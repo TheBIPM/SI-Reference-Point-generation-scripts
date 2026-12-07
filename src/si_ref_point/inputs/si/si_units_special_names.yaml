@@ -3,7 +3,7 @@ meta:
   wasAssociatedWith: "Frédéric Meynadier"
   wasGeneratedBy: "manual YAML generation"
   startedAtTime: "2023-01-01"
-  wasDerivedFrom: "SI Brochure 9th ed, V3.02"
+  wasDerivedFrom: "SI Brochure 9th ed, V4.01"
 data:
 - URI: becquerel
   prefLabel_fr: becquerel
@@ -192,10 +192,8 @@ data:
   Symbol: rad
   hasDefiningResolution: CGPM11-Res12
   UnitOfQtyKind: ANGP
-  inOtherSIUnits:
-  inBaseSIUnits:
-    - [metre, "1"]
-    - [metre, "-1"]
+  inOtherSIUnits: one
+  inBaseSIUnits: null
   hasDefiningEquation:
 - URI: siemens
   prefLabel_fr: siemens
@@ -234,9 +232,8 @@ data:
   Symbol: sr
   hasDefiningResolution: CGPM11-Res12
   UnitOfQtyKind: ANGS
-  inBaseSIUnits:
-    - [metre, "2"]
-    - [metre, "-2"]
+  inBaseSIUnits: null
+  inOtherSIUnits: one
   hasDefiningEquation:
 - URI: tesla
   prefLabel_fr: tesla
