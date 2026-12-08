@@ -15,7 +15,7 @@ data:
   quantity-fr: longueur
   Unit: metre
 - identifier: MASS
-  quantity-en: masse
+  quantity-en: mass
   quantity-fr: masse
   Unit: kilogram
 - identifier: ELCU
