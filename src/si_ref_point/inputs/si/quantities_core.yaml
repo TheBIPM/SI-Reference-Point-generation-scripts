@@ -345,7 +345,7 @@ data:
     - [ELCU,"1"]
     - [LENG,"-1"]
 - identifier: AMSC
-  quantity-en: 'amount of substance concentration '
+  quantity-en: amount of substance concentration
   quantity-fr: concentration de quantité de matière
   Unit:
     - [mole, "1"]
