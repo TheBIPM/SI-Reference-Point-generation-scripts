@@ -7,6 +7,14 @@
 @prefix units: <https://si-digital-framework.org/SI/units/> .
 @prefix quantities: <https://si-digital-framework.org/quantities/> .
 @prefix prefixes: <https://si-digital-framework.org/SI/prefixes/> .
+@prefix entities: <https://si-digital-framework.org/SI/entities#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# metadata
+entities:si_extended_20260728140000Z.ttl a prov:Entity ;
+    prov:wasAttributedTo "Gregor Dudle"^^xsd:string ;
+    prov:wasDerivedFrom  "SI Brochure 9th ed, V3.02"^^xsd:string ;
+    prov:wasGeneratedBy "manual TTL generation"^^xsd:string .
 
 
 # properties
@@ -93,7 +101,20 @@ si:hasNumericExponent a owl:DatatypeProperty ;
     rdfs:label "has numeric exponent"@en,
         "a pour exposant ce nombre"@fr ;
     rdfs:comment "UnitBase ^ NumericExponent" ;
-    rdfs:domain si:UnitPower;
+    rdfs:domain [
+        a owl:Class ;
+        owl:unionOf ( si:UnitPower si:QuantityKindPower )
+    ];
+    rdfs:range xsd:short .
+
+si:hasNumericExponentDenominator a owl:DatatypeProperty ;
+    rdfs:label "has exponent denominator"@en,
+        "a pour dénominateur dans l'exposant ce nombre"@fr;
+    rdfs:comment "UnitBase ^ (numerator/denominator)";
+    rdfs:domain [
+        a owl:Class ;
+        owl:unionOf ( si:UnitPower si:QuantityKindPower )
+    ];
     rdfs:range xsd:short .
 
 si:hasExponent a owl:DatatypeProperty ;
@@ -155,6 +176,23 @@ si:QuantityKindPower a owl:Class ;
         "grandeur élevée à la puissance"@fr ;
     rdfs:subClassOf si:CompoundQuantityKind .
 
+si:QuantityKindFractionPower a owl:Class ;
+    rdfs:label "quantitykind fraction power"@en ,
+        "grandeur élevée à une puissance fractionnelle"@fr ;
+    rdfs:subClassOf si:QuantityKindPower ;
+	owl:equivalentClass [
+		a owl:Class ;
+		owl:intersectionOf (
+				si:QuantityKindPower
+				[
+					a owl:Restriction ;
+					owl:onProperty si:hasNumericExponentDenominator ;
+					owl:someValuesFrom xsd:integer
+				]
+
+			)
+    ] .
+
 
 # compound units
 
@@ -177,6 +215,22 @@ si:UnitPower a owl:Class ;
     rdfs:label "unit power"@en,
         "unité élevée à la puissance"@fr ;
     rdfs:subClassOf si:CompoundUnit .
+
+si:UnitFractionPower a owl:Class ;
+    rdfs:label "unit fraction power"@en ,
+        "unité élevée à une puissance fractionnelle"@fr ;
+    rdfs:subClassOf si:UnitPower ;
+	owl:equivalentClass [
+		a owl:Class ;
+		owl:intersectionOf (
+				si:UnitPower
+				[
+					a owl:Restriction ;
+					owl:onProperty si:hasNumericExponentDenominator ;
+					owl:someValuesFrom xsd:integer
+				]
+			)
+    ].
 
 si:PrefixedUnit a owl:Class ;
     rdfs:label "prefixed unit"@en,
